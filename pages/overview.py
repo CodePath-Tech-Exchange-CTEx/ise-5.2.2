@@ -15,16 +15,17 @@ def logout():
 st.set_page_config(page_title="Overview")
 
 st.markdown("# Overview")
-st.sidebar.header("Overview")
+with st.sidebar:# avoid having to just repeatedly call st.sidebar
+    st.header("Overview")
 
-if st.session_state.logged_in:
-    st.sidebar.success("Logged in")
-    st.sidebar.button("Log out", on_click=logout)
-else:
-    st.sidebar.warning("Not logged in")
-    st.sidebar.button("Log in", on_click=login)
+    if st.session_state.logged_in:
+        st.success("Logged in")
+        st.button("Log out", key="logout", on_click=logout)
+    else:
+        st.warning("Not logged in")
+        st.button("Log in", key="login", on_click=login)
 
-st.sidebar.write("This site is copyright Fake Company LLC Inc., 2024")
+    st.write("This site is copyright Fake Company LLC Inc., 2024")
 
 st.write(
     """Here is a page with a site overview.
